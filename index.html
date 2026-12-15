@@ -344,12 +344,11 @@ function calculateTruck() {
 <script>
 let movingItems = [];
 
-try {
-  const savedItems = localStorage.getItem("fitcheckMovingItems");
-  if (savedItems) {
-    movingItems = JSON.parse(savedItems);
-    if (!Array.isArray(movingItems)) movingItems = [];
-  }
+{
+  localStorage.setItem("fitcheckMovingItems", JSON.stringify(movingItems));
+} catch (error) {
+  alert("FITCHECK could not save your inventory. Check your browser settings.");
+ }
 } catch (error) {
   movingItems = [];
 }
