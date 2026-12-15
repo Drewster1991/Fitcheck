@@ -176,6 +176,64 @@ function checkAppliance(){
 }
 </script>
 
+<section style="background:#202a30;padding:20px;border-radius:14px;margin:20px 0;color:white;">
+  <h2>Room Size & Flooring Calculator</h2>
+  <p>Calculate how much flooring you need, including extra for waste.</p>
+
+  <label>Measurements</label>
+  <select id="floorUnit">
+    <option value="metric">Metric (metres)</option>
+    <option value="imperial">Imperial (feet)</option>
+  </select>
+
+  <label>Room length</label>
+  <input id="roomLength" type="number" min="0" step="any" placeholder="Enter length">
+
+  <label>Room width</label>
+  <input id="roomWidth" type="number" min="0" step="any" placeholder="Enter width">
+
+  <label>Coverage per flooring box (m² or ft²)</label>
+  <input id="boxCoverage" type="number" min="0" step="any" placeholder="Enter box coverage">
+
+  <label>Extra for waste (%)</label>
+  <input id="floorWaste" type="number" min="0" max="100" value="10">
+
+  <button onclick="calculateFlooring()" style="margin-top:15px;padding:12px;background:#16b8a6;color:#102027;border:0;border-radius:8px;font-weight:bold;">
+    Calculate Flooring
+  </button>
+
+  <p id="floorResult" style="font-weight:bold;margin-top:15px;"></p>
+</section>
+
+<script>
+function calculateFlooring() {
+  const unit = document.getElementById("floorUnit").value;
+  const length = Number(document.getElementById("roomLength").value);
+  const width = Number(document.getElementById("roomWidth").value);
+  const coverage = Number(document.getElementById("boxCoverage").value);
+  const waste = Number(document.getElementById("floorWaste").value);
+  const result = document.getElementById("floorResult");
+
+  if (length <= 0 || width <= 0 || coverage <= 0 ||
+      !Number.isFinite(length) || !Number.isFinite(width) ||
+      !Number.isFinite(coverage) || !Number.isFinite(waste) ||
+      waste < 0 || waste > 100) {
+    result.textContent = "Please enter valid measurements and coverage.";
+    return;
+  }
+
+  const area = length * width;
+  const total = area * (1 + waste / 100);
+  const boxes = Math.ceil(total / coverage);
+  const areaUnit = unit === "metric" ? "m²" : "ft²";
+
+  result.textContent =
+    "Room area: " + area.toFixed(2) + " " + areaUnit +
+    " | With waste: " + total.toFixed(2) + " " + areaUnit +
+    " | Flooring boxes needed: " + boxes;
+}
+</script>
+
 <h2 class="section-title">FITCHECK Premium</h2>
 <div class="card premium">
 <span class="tag">PLANNED</span>
