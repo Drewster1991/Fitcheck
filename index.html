@@ -312,6 +312,31 @@ function calculateTruck() {
 <section class="card" id="moving-inventory">
   <span class="tag">FITCHECK PRO — PLANNED</span>
   <h2>Complete Moving Planner</h2>
+ 
+<div class="dashboard-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;">
+
+  <div class="card">
+    <h4>Inventory</h4>
+    <p id="dashboardInventory">0 items</p>
+  </div>
+
+  <div class="card">
+    <h4>Packing Boxes</h4>
+    <p id="dashboardBoxes">Not calculated</p>
+  </div>
+
+  <div class="card">
+    <h4>Moving Budget</h4>
+    <p id="dashboardBudget">Not calculated</p>
+  </div>
+
+  <div class="card">
+    <h4>Checklist Progress</h4>
+    <p id="dashboardChecklist">0 of 12 completed</p>
+  </div>
+
+</div>
+
   <p>Build a room-by-room inventory of everything you're moving.</p>
 
   <label for="inventoryRoom">Choose a room</label>
