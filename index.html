@@ -234,6 +234,78 @@ function calculateFlooring() {
 }
 </script>
 
+<section style="background:#202a30;padding:20px;border-radius:14px;margin:20px 0;color:white;">
+  <h2>Moving Truck Size Calculator</h2>
+  <p>Estimate the truck size you may need for your move.</p>
+
+  <label>Number of bedrooms</label>
+  <select id="moveBedrooms">
+    <option value="0">Studio</option>
+    <option value="1">1 bedroom</option>
+    <option value="2">2 bedrooms</option>
+    <option value="3">3 bedrooms</option>
+    <option value="4">4 bedrooms</option>
+    <option value="5">5+ bedrooms</option>
+  </select>
+
+  <label>How much furniture are you moving?</label>
+  <select id="moveAmount">
+    <option value="light">Light - mostly boxes</option>
+    <option value="average" selected>Average household</option>
+    <option value="heavy">Heavy - lots of furniture</option>
+  </select>
+
+  <label>Are you moving large appliances?</label>
+  <select id="moveAppliances">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+
+  <button onclick="calculateTruck()" style="margin-top:15px;padding:12px;background:#16b8a6;color:#102027;border:0;border-radius:8px;font-weight:bold;">
+    Estimate Truck Size
+  </button>
+
+  <p id="truckResult" style="font-weight:bold;margin-top:15px;"></p>
+  <p style="font-size:12px;color:#c5d2d6;">Estimates are general guidelines. Actual truck needs depend on belongings, packing and truck dimensions.</p>
+</section>
+
+<script>
+function calculateTruck() {
+  const bedrooms = Number(document.getElementById("moveBedrooms").value);
+  const amount = document.getElementById("moveAmount").value;
+  const appliances = document.getElementById("moveAppliances").value;
+
+  let size;
+
+  if (bedrooms === 0) {
+    size = "10–12 ft truck";
+  } else if (bedrooms === 1) {
+    size = "10–15 ft truck";
+  } else if (bedrooms === 2) {
+    size = "15–20 ft truck";
+  } else if (bedrooms === 3) {
+    size = "20–26 ft truck";
+  } else {
+    size = "26 ft truck or multiple trips";
+  }
+
+  if (amount === "heavy" && bedrooms >= 2) {
+    size = "Consider a larger truck: " + size;
+  }
+
+  if (appliances === "yes") {
+    size += ". Allow extra room for appliances.";
+  }
+
+  if (amount === "light" && bedrooms <= 1) {
+    size += ". A smaller truck may be enough.";
+  }
+
+  document.getElementById("truckResult").textContent =
+    "Estimated truck size: " + size;
+}
+</script>
+
 <h2 class="section-title">FITCHECK Premium</h2>
 <div class="card premium">
 <span class="tag">PLANNED</span>
