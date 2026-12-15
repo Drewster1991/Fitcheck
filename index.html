@@ -587,6 +587,97 @@ function createMovingPlan() {
 }
 </script>
 
+<div class="divider"></div>
+
+<h3>Moving Day Checklist</h3>
+<p>Track your moving tasks and keep everything organized.</p>
+
+<p id="checklistProgress">Completed: 0 of 12 tasks</p>
+<div style="background:#333;border-radius:10px;height:12px;overflow:hidden;">
+  <div id="checklistBar" style="background:#20b99a;width:0%;height:12px;"></div>
+</div>
+
+<div id="movingChecklist">
+  <label><input type="checkbox" data-task="1"> Confirm moving truck booking</label><br>
+  <label><input type="checkbox" data-task="2"> Finish packing all boxes</label><br>
+  <label><input type="checkbox" data-task="3"> Label boxes by room</label><br>
+  <label><input type="checkbox" data-task="4"> Prepare important documents</label><br>
+  <label><input type="checkbox" data-task="5"> Pack essentials bag</label><br>
+  <label><input type="checkbox" data-task="6"> Defrost and clean refrigerator</label><br>
+  <label><input type="checkbox" data-task="7"> Disconnect appliances</label><br>
+  <label><input type="checkbox" data-task="8"> Take photos of old home</label><br>
+  <label><input type="checkbox" data-task="9"> Check every room and closet</label><br>
+  <label><input type="checkbox" data-task="10"> Complete final cleaning</label><br>
+  <label><input type="checkbox" data-task="11"> Check new home before unloading</label><br>
+  <label><input type="checkbox" data-task="12"> Unpack essential items</label>
+</div>
+
+<button type="button" onclick="resetMovingChecklist()" style="margin-top:15px;">
+  Reset Checklist
+</button>
+
+<script>
+const checklistBoxes = document.querySelectorAll(
+  '#movingChecklist input[type="checkbox"]'
+);
+
+function updateChecklist() {
+  let completed = 0;
+
+  checklistBoxes.forEach(box => {
+    if (box.checked) completed++;
+  });
+
+  const percent = Math.round(
+    completed / checklistBoxes.length * 100
+  );
+
+  document.getElementById("checklistProgress").textContent =
+    "Completed: " + completed + " of " +
+    checklistBoxes.length + " tasks (" + percent + "%)";
+
+  document.getElementById("checklistBar").style.width =
+    percent + "%";
+
+  try {
+    localStorage.setItem(
+      "fitcheckMovingChecklist",
+      JSON.stringify(
+        Array.from(checklistBoxes).map(box => box.checked)
+      )
+    );
+  } catch (error) {
+    alert("Checklist could not be saved in this browser.");
+  }
+}
+
+function resetMovingChecklist() {
+  checklistBoxes.forEach(box => {
+    box.checked = false;
+  });
+
+  updateChecklist();
+}
+
+try {
+  const savedChecklist = JSON.parse(
+    localStorage.getItem("fitcheckMovingChecklist") || "[]"
+  );
+
+  checklistBoxes.forEach((box, index) => {
+    box.checked = savedChecklist[index] === true;
+  });
+} catch (error) {
+  // Start with an empty checklist if saved data is unavailable.
+}
+
+checklistBoxes.forEach(box => {
+  box.addEventListener("change", updateChecklist);
+});
+
+updateChecklist();
+</script>
+
 
 <script>
 let movingItems = [];
