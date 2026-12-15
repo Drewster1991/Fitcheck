@@ -765,6 +765,8 @@ function displayMovingItems() {
 
   count.textContent = "Total items: " + total +
     " | Inventory entries: " + movingItems.length;
+ document.getElementById("dashboardInventory").textContent =
+  total + " items";
 }
 
 displayMovingItems();
