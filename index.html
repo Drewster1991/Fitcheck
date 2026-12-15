@@ -746,32 +746,6 @@ displayMovingItems();
 </script>
 
 
-
-  displayMovingItems();
-}
-
-function displayMovingItems() {
-  const list = document.getElementById("inventoryList");
-  const count = document.getElementById("inventoryCount");
-
-  list.replaceChildren();
-
-  let total = 0;
-
-  movingItems.forEach((entry) => {
-    total += entry.quantity;
-
-    const row = document.createElement("li");
-    row.textContent = entry.room + " — " + entry.item +
-      " (Quantity: " + entry.quantity + ")";
-    list.appendChild(row);
-  });
-
-  count.textContent = "Total items: " + total +
-    " | Inventory entries: " + movingItems.length;
-}displayMovingItems();
-</script>
-
 <div class="card premium">
   <span class="tag">COMING SOON</span>
   <h3>FITCHECK Pro — Plan Smarter. Move Easier.</h3>
