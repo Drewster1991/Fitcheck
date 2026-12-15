@@ -342,7 +342,17 @@ function calculateTruck() {
 </section>
 
 <script>
-const movingItems = [];
+let movingItems = [];
+
+try {
+  const savedItems = localStorage.getItem("fitcheckMovingItems");
+  if (savedItems) {
+    movingItems = JSON.parse(savedItems);
+    if (!Array.isArray(movingItems)) movingItems = [];
+  }
+} catch (error) {
+  movingItems = [];
+}
 
 function addMovingItem() {
   const room = document.getElementById("inventoryRoom").value;
@@ -351,10 +361,10 @@ function addMovingItem() {
 
   if (!item || !Number.isInteger(quantity) || quantity < 1) {
     alert("Please enter an item and a valid quantity.");
-    return;
-  }
+    return;}
 
   movingItems.push({ room, item, quantity });
+ localStorage.setItem("fitcheckMovingItems", JSON.stringify(movingItems));
 
   document.getElementById("inventoryItem").value = "";
   document.getElementById("inventoryQuantity").value = 1;
@@ -381,7 +391,7 @@ function displayMovingItems() {
 
   count.textContent = "Total items: " + total +
     " | Inventory entries: " + movingItems.length;
-}
+}displayMovingItems();
 </script>
 
 <div class="card premium">
