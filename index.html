@@ -112,6 +112,70 @@ a{color:#43e0ad;text-decoration:none}
 <button onclick="checkFit()">CHECK IF IT FITS</button>
 <div id="result" role="status" aria-live="polite"></div>
 
+<h2 class="section-title" id="appliance">Appliance Fit Calculator</h2>
+
+<div class="card">
+<span class="tag">NEW TOOL</span>
+<h3>Will your appliance fit?</h3>
+<p>Check your refrigerator, washer or dryer against the available installation space.</p>
+
+<label>Measurement units</label>
+<select id="appUnit">
+<option value="cm">Metric (cm)</option>
+<option value="in">Imperial (inches)</option>
+</select>
+
+<label>Available space width</label>
+<input id="spaceW" type="number" min="0" placeholder="Space width">
+
+<label>Available space height</label>
+<input id="spaceH" type="number" min="0" placeholder="Space height">
+
+<label>Available space depth</label>
+<input id="spaceD" type="number" min="0" placeholder="Space depth">
+
+<label>Appliance width</label>
+<input id="appW" type="number" min="0" placeholder="Appliance width">
+
+<label>Appliance height</label>
+<input id="appH" type="number" min="0" placeholder="Appliance height">
+
+<label>Appliance depth</label>
+<input id="appD" type="number" min="0" placeholder="Appliance depth">
+
+<button onclick="checkAppliance()">CHECK APPLIANCE FIT</button>
+
+<div id="appResult" role="status" aria-live="polite" style="display:none;padding:18px;border-radius:10px;margin-top:18px;line-height:1.6"></div>
+</div>
+
+<script>
+function checkAppliance(){
+ const ids=["spaceW","spaceH","spaceD","appW","appH","appD"];
+ const raw=ids.map(id=>document.getElementById(id).value.trim());
+ const v=raw.map(Number);
+ const r=document.getElementById("appResult");
+ r.style.display="block";
+
+ if(raw.some(x=>x==="")||v.some(x=>!Number.isFinite(x)||x<=0)){
+ r.style.background="#493b22";
+ r.textContent="Please enter all six measurements using numbers greater than zero.";
+ return;
+ }
+
+ const [sw,sh,sd,aw,ah,ad]=v;
+ const unit=document.getElementById("appUnit").value;
+ const format=n=>Number(n.toFixed(2))+" "+unit;
+
+ if(aw<=sw&&ah<=sh&&ad<=sd){
+ r.style.background="#174c3b";
+ r.innerHTML="<strong>✓ DIMENSIONS FIT!</strong><br>Your appliance is smaller than the available space in all three dimensions.<br><br>Remember to allow room for ventilation, hoses, electrical connections and door clearance.";
+ }else{
+ r.style.background="#542d32";
+ r.innerHTML="<strong>✕ DOES NOT FIT!</strong><br>At least one appliance dimension exceeds the available space.<br><br>Check your measurements and installation requirements.";
+ }
+}
+</script>
+
 <h2 class="section-title">FITCHECK Premium</h2>
 <div class="card premium">
 <span class="tag">PLANNED</span>
