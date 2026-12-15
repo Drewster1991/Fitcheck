@@ -476,6 +476,117 @@ function calculateMovingCost() {
 }
 </script>
 
+<div class="divider"></div>
+
+<h3>Printable Moving Plan</h3>
+<p>Bring your inventory, packing supplies and moving budget together in one report.</p>
+
+<button type="button" onclick="createMovingPlan()">
+  Create & Print Moving Plan
+</button>
+
+<div id="printableMovingPlan" style="display:none;"></div>
+
+<style>
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printableMovingPlan,
+  #printableMovingPlan * {
+    visibility: visible !important;
+  }
+
+  #printableMovingPlan {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: black;
+    background: white;
+    padding: 20px;
+  }
+}
+</style>
+
+<script>
+function createMovingPlan() {
+  const escapeHTML = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  const small = Number(document.getElementById("smallBoxes").value);
+  const medium = Number(document.getElementById("mediumBoxes").value);
+  const large = Number(document.getElementById("largeBoxes").value);
+  const extra = Number(document.getElementById("extraBoxes").value);
+
+  const costs = ["truckCost", "fuelCost", "supplyCost",
+    "labourCost", "otherCost", "budgetExtra"]
+    .map(id => Number(document.getElementById(id).value));
+
+  if ([small, medium, large, extra, ...costs].some(
+    value => !Number.isFinite(value) ||
+    !Number.isInteger(value) || value < 0
+  ) || extra > 100 || costs[5] > 100) {
+    alert("Please check your packing and budget numbers.");
+    return;
+  }
+
+  const boxes = small + medium + large;
+  const extraCount = Math.ceil(boxes * extra / 100);
+  const totalBoxes = boxes + extraCount;
+
+  const [truck, fuel, supplies, labour, other, allowanceRate] = costs;
+  const subtotal = truck + fuel + supplies + labour + other;
+  const allowance = subtotal * allowanceRate / 100;
+  const totalCost = subtotal + allowance;
+
+  const inventory = movingItems.length
+    ? movingItems.map(entry =>
+        "<li>" + escapeHTML(entry.room) + " — " +
+        escapeHTML(entry.item) + " (Quantity: " +
+        escapeHTML(entry.quantity) + ")</li>"
+      ).join("")
+    : "<li>No inventory items added yet.</li>";
+
+  const money = value => "$" + value.toFixed(2);
+
+  const report = document.getElementById("printableMovingPlan");
+
+  report.innerHTML =
+    "<h1>FITCHECK Moving Plan</h1>" +
+    "<p>Created: " + new Date().toLocaleDateString() + "</p>" +
+    "<hr><h2>Moving Inventory</h2><ul>" + inventory + "</ul>" +
+    "<h2>Packing Estimate</h2>" +
+    "<p>Small boxes: " + small + "</p>" +
+    "<p>Medium boxes: " + medium + "</p>" +
+    "<p>Large boxes: " + large + "</p>" +
+    "<p>Extra boxes: " + extraCount + "</p>" +
+    "<h3>Total boxes: " + totalBoxes + "</h3>" +
+    "<p>Tape rolls: " + Math.ceil(totalBoxes / 10) + "</p>" +
+    "<p>Bubble wrap rolls: " + Math.ceil(totalBoxes / 5) + "</p>" +
+    "<h2>Moving Budget (CAD)</h2>" +
+    "<p>Truck: " + money(truck) + "</p>" +
+    "<p>Fuel: " + money(fuel) + "</p>" +
+    "<p>Supplies: " + money(supplies) + "</p>" +
+    "<p>Labour: " + money(labour) + "</p>" +
+    "<p>Other: " + money(other) + "</p>" +
+    "<p>Subtotal: " + money(subtotal) + "</p>" +
+    "<p>Emergency allowance: " + money(allowance) + "</p>" +
+    "<h2>Estimated Total: " + money(totalCost) + " CAD</h2>" +
+    "<hr><p>FITCHECK — Smart measurements. Better moves.</p>";
+
+  window.print();
+}
+</script>
+
 
 <script>
 let movingItems = [];
