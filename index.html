@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITCHECK - Will It Fit?</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+header { text-align: center; margin-bottom: 28px; }
+h1 { color: #43e0ad; font-size: 36px; margin-bottom: 5px; }
+.subtitle { color: #aab8c2; }
+.card {
+  background: #1c2935;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+h2 { font-size: 19px; margin-top: 0; }
+label { display: block; margin: 13px 0 6px; color: #cbd5dc; }
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #425463;
+  background: #101820;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 9px;
+  background: #43e0ad;
+  color: #101820;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+}
+#result {
+  display: none;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 18px;
+  text-align: center;
+  line-height: 1.5;
+}
+footer {
+  color: #8999a5;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 28px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>FITCHECK</h1>
+<p class="subtitle">Measure twice. Move once.</p>
+</header>
+
+<div class="card">
+<h2>01 — Choose your measurements</h2>
+<select id="unit">
+<option value="cm">Metric (cm)</option>
+<option value="in">Imperial (inches)</option>
+</select>
+</div>
+
+<div class="card">
+<h2>02 — Your doorway</h2>
+<label>Doorway width</label>
+<input id="doorW" type="number" min="0" step="any" placeholder="Enter width">
+<label>Doorway height</label>
+<input id="doorH" type="number" min="0" step="any" placeholder="Enter height">
+</div>
+
+<div class="card">
+<h2>03 — Your furniture</h2>
+<label>Furniture width</label>
+<input id="itemW" type="number" min="0" step="any" placeholder="Enter width">
+<label>Furniture height</label>
+<input id="itemH" type="number" min="0" step="any" placeholder="Enter height">
+</div>
+
+<button onclick="checkFit()">CHECK IF IT FITS</button>
+<div id="result" role="status" aria-live="polite"></div>
+
+<footer>FITCHECK © 2026 | Measure twice. Move once.</footer>
+</div>
+
+<script>
+function checkFit() {
+ const ids = ["doorW","doorH","itemW","itemH"];
+ const values = ids.map(id => Number(document.getElementById(id).value));
+ const result = document.getElementById("result");
+ result.style.display = "block";
+
+ if (ids.some(id => document.getElementById(id).value.trim() === "") ||
+     values.some(v => !Number.isFinite(v) || v <= 0)) {
+   result.style.background = "#493b22";
+   result.textContent = "Please enter four measurements greater than zero.";
+   return;
+ }
+
+ const [dw, dh, iw, ih] = values;
+ const unit = document.getElementById("unit").value;
+ const fits = (iw <= dw && ih <= dh) || (ih <= dw && iw <= dh);
+
+ if (fits) {
+   result.style.background = "#174c3b";
+   result.innerHTML = "<strong>✓ IT FITS ON PAPER!</strong><br>Your furniture dimensions fit the doorway dimensions in one of the two orientations. Allow extra room for handles, packaging and turning.";
+ } else {
+   result.style.background = "#542d32";
+   result.innerHTML = "<strong>✕ IT MAY NOT FIT!</strong><br>Your furniture dimensions exceed the doorway dimensions in both orientations. Check whether the furniture can be tilted, turned or disassembled.";
+ }
+}
+</script>
+</body>
+</html>
