@@ -308,6 +308,82 @@ function calculateTruck() {
 </script>
 
 <h2 class="section-title">FITCHECK Premium</h2>
+ 
+<section class="card" id="moving-inventory">
+  <span class="tag">FITCHECK PRO — PLANNED</span>
+  <h2>Complete Moving Planner</h2>
+  <p>Build a room-by-room inventory of everything you're moving.</p>
+
+  <label for="inventoryRoom">Choose a room</label>
+  <select id="inventoryRoom">
+    <option>Living Room</option>
+    <option>Kitchen</option>
+    <option>Bedroom 1</option>
+    <option>Bedroom 2</option>
+    <option>Bedroom 3</option>
+    <option>Bathroom</option>
+    <option>Garage</option>
+    <option>Other</option>
+  </select>
+
+  <label for="inventoryItem">Item name</label>
+  <input id="inventoryItem" type="text" placeholder="Example: Sofa">
+
+  <label for="inventoryQuantity">Quantity</label>
+  <input id="inventoryQuantity" type="number" min="1" value="1">
+
+  <button type="button" onclick="addMovingItem()" style="margin-top:15px;">
+    Add Item
+  </button>
+
+  <h3>Moving Inventory</h3>
+  <p id="inventoryCount">Items added: 0</p>
+  <ul id="inventoryList"></ul>
+</section>
+
+<script>
+const movingItems = [];
+
+function addMovingItem() {
+  const room = document.getElementById("inventoryRoom").value;
+  const item = document.getElementById("inventoryItem").value.trim();
+  const quantity = Number(document.getElementById("inventoryQuantity").value);
+
+  if (!item || !Number.isInteger(quantity) || quantity < 1) {
+    alert("Please enter an item and a valid quantity.");
+    return;
+  }
+
+  movingItems.push({ room, item, quantity });
+
+  document.getElementById("inventoryItem").value = "";
+  document.getElementById("inventoryQuantity").value = 1;
+
+  displayMovingItems();
+}
+
+function displayMovingItems() {
+  const list = document.getElementById("inventoryList");
+  const count = document.getElementById("inventoryCount");
+
+  list.replaceChildren();
+
+  let total = 0;
+
+  movingItems.forEach((entry) => {
+    total += entry.quantity;
+
+    const row = document.createElement("li");
+    row.textContent = entry.room + " — " + entry.item +
+      " (Quantity: " + entry.quantity + ")";
+    list.appendChild(row);
+  });
+
+  count.textContent = "Total items: " + total +
+    " | Inventory entries: " + movingItems.length;
+}
+</script>
+
 <div class="card premium">
 <span class="tag">PLANNED</span>
 <h3>More powerful tools are coming</h3>
