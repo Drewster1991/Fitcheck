@@ -5,41 +5,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101820">
-<title>FITCHECK | Will It Fit?</title>
+<title>FITCHECK | Smart Measurement Tools</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:24px 16px;background:#101820;color:#fff;font-family:Arial,sans-serif}
-.container{max-width:480px;margin:auto}
-header{text-align:center;margin:12px 0 28px}
-h1{font-size:38px;color:#43e0ad;margin:0}
-.subtitle{color:#aab8c2}
-.card{background:#1c2935;padding:20px;border-radius:14px;margin-bottom:17px}
-h2{font-size:18px;margin:0 0 15px}
-label{display:block;margin:13px 0 6px;color:#cbd5dc;font-size:14px}
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:650px;margin:auto;padding:20px 16px}
+header{text-align:center;padding:30px 0}
+.logo{font-size:42px;font-weight:900;color:#43e0ad;letter-spacing:2px}
+.tagline{color:#aab8c2}
+.hero{text-align:center;padding:28px 15px;background:#1c2935;border-radius:16px;margin-bottom:22px}
+.hero h2{font-size:27px;margin:0 0 12px}
+.hero p{color:#bac6ce;line-height:1.6}
+.section-title{font-size:22px;margin:28px 0 14px}
+.card{background:#1c2935;border:1px solid #304352;border-radius:13px;padding:20px;margin-bottom:14px}
+.card h3{margin:0 0 8px}
+.card p{color:#aab8c2;line-height:1.5;font-size:14px}
+.tag{display:inline-block;background:#174c3b;color:#43e0ad;padding:5px 9px;border-radius:20px;font-size:11px;margin-bottom:10px}
 input,select{width:100%;padding:14px;border-radius:8px;border:1px solid #425463;background:#101820;color:white;font-size:16px}
-button{width:100%;padding:16px;border:0;border-radius:9px;background:#43e0ad;color:#101820;font-weight:bold;font-size:17px}
-#result{display:none;padding:19px;border-radius:10px;margin-top:18px;line-height:1.6}
-footer{text-align:center;color:#8999a5;font-size:12px;margin:25px 0}
-.small{font-size:12px;color:#aab8c2;line-height:1.5}
+label{display:block;margin:13px 0 6px;color:#cbd5dc;font-size:14px}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:#43e0ad;color:#101820;font-weight:bold;font-size:16px;cursor:pointer}
+button:active{opacity:.8}
+#result{display:none;padding:18px;border-radius:10px;margin-top:18px;line-height:1.6}
+.small{font-size:12px;color:#aab8c2;line-height:1.6}
+.premium{border-color:#43e0ad}
+footer{text-align:center;color:#8999a5;font-size:12px;padding:28px 0}
+a{color:#43e0ad;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="container">
+
 <header>
-<h1>FITCHECK</h1>
-<p class="subtitle">Measure twice. Move once.</p>
+<div class="logo">FITCHECK</div>
+<p class="tagline">Measure twice. Move once.</p>
 </header>
 
+<section class="hero">
+<h2>Will it fit?</h2>
+<p>Stop guessing. Start measuring. Use simple tools to make smarter decisions about your home, furniture and everyday projects.</p>
+<a href="#calculator">Start measuring ↓</a>
+</section>
+
+<h2 class="section-title">Our tools</h2>
+
 <div class="card">
-<h2>01 — Measurement units</h2>
+<span class="tag">AVAILABLE NOW</span>
+<h3>Furniture & Doorway Checker</h3>
+<p>Check whether furniture can fit through your doorway using three dimensions and a clearance allowance.</p>
+<a href="#calculator">Open calculator ↓</a>
+</div>
+
+<div class="card">
+<span class="tag">COMING SOON</span>
+<h3>Appliance Fit Calculator</h3>
+<p>Check refrigerator, washer and dryer dimensions against available installation space.</p>
+</div>
+
+<div class="card">
+<span class="tag">COMING SOON</span>
+<h3>Room Space Calculator</h3>
+<p>Calculate room dimensions and see how much floor space your furniture occupies.</p>
+</div>
+
+<div class="card">
+<span class="tag">COMING SOON</span>
+<h3>Moving Space Calculator</h3>
+<p>Estimate the space your furniture and boxes require when moving.</p>
+</div>
+
+<h2 class="section-title" id="calculator">Furniture Fit Checker</h2>
+
+<div class="card">
+<h3>01 — Measurement units</h3>
 <select id="unit" onchange="updateUnit()">
-<option value="cm">Metric (centimetres)</option>
+<option value="cm">Metric (cm)</option>
 <option value="in">Imperial (inches)</option>
 </select>
 </div>
 
 <div class="card">
-<h2>02 — Doorway measurements</h2>
+<h3>02 — Doorway measurements</h3>
 <label>Opening width</label>
 <input id="doorW" type="number" min="0" step="any" placeholder="Doorway width">
 <label>Opening height</label>
@@ -47,7 +92,7 @@ footer{text-align:center;color:#8999a5;font-size:12px;margin:25px 0}
 </div>
 
 <div class="card">
-<h2>03 — Furniture measurements</h2>
+<h3>03 — Furniture measurements</h3>
 <label>Furniture width</label>
 <input id="itemW" type="number" min="0" step="any" placeholder="Furniture width">
 <label>Furniture height</label>
@@ -57,16 +102,29 @@ footer{text-align:center;color:#8999a5;font-size:12px;margin:25px 0}
 </div>
 
 <div class="card">
-<h2>04 — Clearance allowance</h2>
-<label>Extra space required on each side</label>
+<h3>04 — Clearance allowance</h3>
+<label>Extra space on each side</label>
 <input id="clearance" type="number" min="0" step="any" value="2">
-<p class="small">This allowance is subtracted from both sides of the doorway width and height. Increase it for bulky furniture or awkward handling.</p>
+<p class="small">Clearance is subtracted from both sides of the doorway width and height.</p>
 </div>
 
 <button onclick="checkFit()">CHECK IF IT FITS</button>
 <div id="result" role="status" aria-live="polite"></div>
 
-<footer>FITCHECK © 2026<br>Smart measurements. Better moves.</footer>
+<h2 class="section-title">FITCHECK Premium</h2>
+<div class="card premium">
+<span class="tag">PLANNED</span>
+<h3>More powerful tools are coming</h3>
+<p>Our future premium collection will include advanced calculators, project planning tools and useful measurement features.</p>
+<p class="small">Premium features are not available for purchase yet.</p>
+</div>
+
+<footer>
+<strong>FITCHECK © 2026</strong>
+<p>Smart measurements. Better moves.</p>
+<p>Metric & Imperial measurement support.</p>
+</footer>
+
 </div>
 
 <script>
@@ -83,54 +141,40 @@ function checkFit(){
 
  if(raw.some(v=>v==="")||vals.some(v=>!Number.isFinite(v))||
  vals.slice(0,5).some(v=>v<=0)||vals[5]<0){
-  result.style.background="#493b22";
-  result.textContent="Please enter valid measurements. All dimensions must be greater than zero and clearance cannot be negative.";
-  return;
+ result.style.background="#493b22";
+ result.textContent="Please enter valid measurements. Dimensions must be greater than zero and clearance cannot be negative.";
+ return;
  }
 
- const [dw,dh,iw,ih,id,clearance]=vals;
+ const [dw,dh,iw,ih,id,c]=vals;
  const unit=document.getElementById("unit").value;
- const usableW=dw-2*clearance;
- const usableH=dh-2*clearance;
+ const uw=dw-2*c;
+ const uh=dh-2*c;
+ const format=n=>Number(n.toFixed(2))+" "+unit;
 
- if(usableW<=0||usableH<=0){
-  result.style.background="#542d32";
-  result.textContent="Your clearance allowance is too large for this doorway.";
-  return;
+ if(uw<=0||uh<=0){
+ result.style.background="#542d32";
+ result.textContent="Your clearance allowance is too large for this doorway.";
+ return;
  }
 
- const dimensions=[
-  ["Width and height",iw,ih],
-  ["Width and depth",iw,id],
-  ["Height and depth",ih,id]
+ const pairs=[
+ ["Width and height",iw,ih],
+ ["Width and depth",iw,id],
+ ["Height and depth",ih,id]
  ];
-
- const passing=dimensions.filter(x=>
-  (x[1]<=usableW&&x[2]<=usableH)||
-  (x[2]<=usableW&&x[1]<=usableH)
+ const passing=pairs.filter(p=>
+ (p[1]<=uw&&p[2]<=uh)||(p[2]<=uw&&p[1]<=uh)
  );
 
- const unitName=unit==="cm"?"cm":"in";
- const format=n=>Number(n.toFixed(2))+" "+unitName;
-
  if(passing.length){
-  result.style.background="#174c3b";
-  result.innerHTML="<strong>✓ POSSIBLE FIT!</strong><br>"+
-  "At least one pair of furniture dimensions fits the usable doorway opening.<br><br>"+
-  "Usable width: "+format(usableW)+"<br>"+
-  "Usable height: "+format(usableH)+"<br>"+
-  "Possible orientation: "+passing.map(x=>x[0]).join("; ")+
-  "<br><br>Check handles, legs, protrusions, turning space and the entire route before moving.";
+ result.style.background="#174c3b";
+ result.innerHTML="<strong>✓ POSSIBLE FIT!</strong><br>At least one pair of furniture dimensions fits the usable doorway opening.<br><br>Usable width: "+format(uw)+"<br>Usable height: "+format(uh)+"<br>Possible orientation: "+passing.map(p=>p[0]).join("; ")+"<br><br>Check handles, legs, protrusions, turning space and the entire route before moving.";
  }else{
-  result.style.background="#542d32";
-  result.innerHTML="<strong>✕ UNLIKELY TO FIT</strong><br>"+
-  "None of the tested dimension pairs fit the usable doorway opening.<br><br>"+
-  "Usable width: "+format(usableW)+"<br>"+
-  "Usable height: "+format(usableH)+
-  "<br><br>Consider removing parts or checking whether the furniture can be disassembled.";
+ result.style.background="#542d32";
+ result.innerHTML="<strong>✕ UNLIKELY TO FIT</strong><br>None of the tested dimension pairs fit the usable doorway opening.<br><br>Usable width: "+format(uw)+"<br>Usable height: "+format(uh)+"<br><br>Consider removing parts or checking whether furniture can be disassembled.";
  }
 }
 </script>
 </body>
 </html>
-
