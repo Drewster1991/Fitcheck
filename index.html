@@ -667,6 +667,9 @@ function updateChecklist() {
 
   document.getElementById("checklistBar").style.width =
     percent + "%";
+ document.getElementById("dashboardChecklist").textContent =
+  completed + " of " + checklistBoxes.length + " completed (" +
+  percent + "%)";
 
   try {
     localStorage.setItem(
