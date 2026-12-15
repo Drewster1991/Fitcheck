@@ -484,6 +484,8 @@ function calculateMovingCost() {
   const subtotal = truck + fuel + supplies + labour + other;
   const allowance = subtotal * extra / 100;
   const total = subtotal + allowance;
+ document.getElementById("dashboardBudget").textContent =
+  "$" + total.toFixed(2) + " CAD";
 
   const money = value => "$" + value.toFixed(2);
 
