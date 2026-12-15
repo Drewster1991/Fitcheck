@@ -407,6 +407,8 @@ function calculatePacking() {
   const allowance = Math.ceil(baseTotal * extra / 100);
 
   const total = baseTotal + allowance;
+ document.getElementById("dashboardBoxes").textContent =
+  total + " boxes";
   const tape = Math.ceil(total / 10);
   const wrap = Math.ceil(total / 5);
 
