@@ -342,16 +342,8 @@ function calculateTruck() {
 </section>
 
 <script>
-let movingItems = [];
-
-{
-  localStorage.setItem("fitcheckMovingItems", JSON.stringify(movingItems));
-} catch (error) {
-  alert("FITCHECK could not save your inventory. Check your browser settings.");
- }
-} catch (error) {
-  movingItems = [];
-}
+let movingItems = 
+ localStorage.setItem("fitcheckMovingItems", JSON.stringify(movingItems));
 
 function addMovingItem() {
   const room = document.getElementById("inventoryRoom").value;
