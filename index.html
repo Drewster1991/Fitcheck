@@ -401,6 +401,81 @@ function calculatePacking() {
 }
 </script>
 
+<div class="divider"></div>
+
+<h3>Moving Cost Calculator</h3>
+<p>Estimate your moving expenses in Canadian dollars (CAD).</p>
+
+<label for="truckCost">Truck rental ($)</label>
+<input type="number" id="truckCost" min="0" value="150">
+
+<label for="fuelCost">Fuel ($)</label>
+<input type="number" id="fuelCost" min="0" value="75">
+
+<label for="supplyCost">Packing supplies ($)</label>
+<input type="number" id="supplyCost" min="0" value="50">
+
+<label for="labourCost">Moving labour ($)</label>
+<input type="number" id="labourCost" min="0" value="0">
+
+<label for="otherCost">Other expenses ($)</label>
+<input type="number" id="otherCost" min="0" value="25">
+
+<label for="budgetExtra">Emergency allowance (%)</label>
+<input type="number" id="budgetExtra" min="0" max="100" value="10">
+
+<button type="button" onclick="calculateMovingCost()">
+  Calculate Moving Cost
+</button>
+
+<div id="movingCostResult" class="result" style="display:none;"></div>
+
+<script>
+function calculateMovingCost() {
+  const ids = [
+    "truckCost",
+    "fuelCost",
+    "supplyCost",
+    "labourCost",
+    "otherCost",
+    "budgetExtra"
+  ];
+
+  const values = ids.map(id =>
+    Number(document.getElementById(id).value)
+  );
+
+  if (values.some(v => !Number.isFinite(v) || v < 0) ||
+      values.some(v => !Number.isInteger(v)) ||
+      values[5] > 100) {
+    alert("Please enter valid whole numbers. Allowance must be 100% or less.");
+    return;
+  }
+
+  const [truck, fuel, supplies, labour, other, extra] = values;
+
+  const subtotal = truck + fuel + supplies + labour + other;
+  const allowance = subtotal * extra / 100;
+  const total = subtotal + allowance;
+
+  const money = value => "$" + value.toFixed(2);
+
+  const result = document.getElementById("movingCostResult");
+  result.style.display = "block";
+
+  result.innerHTML =
+    "<h3>Your Moving Budget</h3>" +
+    "<p>Truck rental: " + money(truck) + "</p>" +
+    "<p>Fuel: " + money(fuel) + "</p>" +
+    "<p>Packing supplies: " + money(supplies) + "</p>" +
+    "<p>Moving labour: " + money(labour) + "</p>" +
+    "<p>Other expenses: " + money(other) + "</p>" +
+    "<p>Subtotal: " + money(subtotal) + "</p>" +
+    "<p>Emergency allowance: " + money(allowance) + "</p>" +
+    "<h3>Estimated total: " + money(total) + " CAD</h3>";
+}
+</script>
+
 
 <script>
 let movingItems = [];
