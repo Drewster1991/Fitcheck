@@ -3,66 +3,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FITCHECK - Will It Fit?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>FITCHECK | Will It Fit?</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 24px 16px;
-  background: #101820;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-.container {
-  max-width: 480px;
-  margin: auto;
-}
-header { text-align: center; margin-bottom: 28px; }
-h1 { color: #43e0ad; font-size: 36px; margin-bottom: 5px; }
-.subtitle { color: #aab8c2; }
-.card {
-  background: #1c2935;
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 18px;
-}
-h2 { font-size: 19px; margin-top: 0; }
-label { display: block; margin: 13px 0 6px; color: #cbd5dc; }
-input, select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid #425463;
-  background: #101820;
-  color: white;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 9px;
-  background: #43e0ad;
-  color: #101820;
-  font-weight: bold;
-  font-size: 17px;
-  cursor: pointer;
-}
-#result {
-  display: none;
-  padding: 18px;
-  border-radius: 10px;
-  margin-top: 18px;
-  text-align: center;
-  line-height: 1.5;
-}
-footer {
-  color: #8999a5;
-  text-align: center;
-  font-size: 12px;
-  margin-top: 28px;
-}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:#101820;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:480px;margin:auto}
+header{text-align:center;margin:12px 0 28px}
+h1{font-size:38px;color:#43e0ad;margin:0}
+.subtitle{color:#aab8c2}
+.card{background:#1c2935;padding:20px;border-radius:14px;margin-bottom:17px}
+h2{font-size:18px;margin:0 0 15px}
+label{display:block;margin:13px 0 6px;color:#cbd5dc;font-size:14px}
+input,select{width:100%;padding:14px;border-radius:8px;border:1px solid #425463;background:#101820;color:white;font-size:16px}
+button{width:100%;padding:16px;border:0;border-radius:9px;background:#43e0ad;color:#101820;font-weight:bold;font-size:17px}
+#result{display:none;padding:19px;border-radius:10px;margin-top:18px;line-height:1.6}
+footer{text-align:center;color:#8999a5;font-size:12px;margin:25px 0}
+.small{font-size:12px;color:#aab8c2;line-height:1.5}
 </style>
 </head>
 <body>
@@ -73,61 +31,106 @@ footer {
 </header>
 
 <div class="card">
-<h2>01 — Choose your measurements</h2>
-<select id="unit">
-<option value="cm">Metric (cm)</option>
+<h2>01 — Measurement units</h2>
+<select id="unit" onchange="updateUnit()">
+<option value="cm">Metric (centimetres)</option>
 <option value="in">Imperial (inches)</option>
 </select>
 </div>
 
 <div class="card">
-<h2>02 — Your doorway</h2>
-<label>Doorway width</label>
-<input id="doorW" type="number" min="0" step="any" placeholder="Enter width">
-<label>Doorway height</label>
-<input id="doorH" type="number" min="0" step="any" placeholder="Enter height">
+<h2>02 — Doorway measurements</h2>
+<label>Opening width</label>
+<input id="doorW" type="number" min="0" step="any" placeholder="Doorway width">
+<label>Opening height</label>
+<input id="doorH" type="number" min="0" step="any" placeholder="Doorway height">
 </div>
 
 <div class="card">
-<h2>03 — Your furniture</h2>
+<h2>03 — Furniture measurements</h2>
 <label>Furniture width</label>
-<input id="itemW" type="number" min="0" step="any" placeholder="Enter width">
+<input id="itemW" type="number" min="0" step="any" placeholder="Furniture width">
 <label>Furniture height</label>
-<input id="itemH" type="number" min="0" step="any" placeholder="Enter height">
+<input id="itemH" type="number" min="0" step="any" placeholder="Furniture height">
+<label>Furniture depth</label>
+<input id="itemD" type="number" min="0" step="any" placeholder="Furniture depth">
+</div>
+
+<div class="card">
+<h2>04 — Clearance allowance</h2>
+<label>Extra space required on each side</label>
+<input id="clearance" type="number" min="0" step="any" value="2">
+<p class="small">This allowance is subtracted from both sides of the doorway width and height. Increase it for bulky furniture or awkward handling.</p>
 </div>
 
 <button onclick="checkFit()">CHECK IF IT FITS</button>
 <div id="result" role="status" aria-live="polite"></div>
 
-<footer>FITCHECK © 2026 | Measure twice. Move once.</footer>
+<footer>FITCHECK © 2026<br>Smart measurements. Better moves.</footer>
 </div>
 
 <script>
-function checkFit() {
- const ids = ["doorW","doorH","itemW","itemH"];
- const values = ids.map(id => Number(document.getElementById(id).value));
- const result = document.getElementById("result");
- result.style.display = "block";
+function updateUnit(){
+ const unit=document.getElementById("unit").value;
+ document.getElementById("clearance").value=unit==="cm"?"2":"1";
+}
+function checkFit(){
+ const ids=["doorW","doorH","itemW","itemH","itemD","clearance"];
+ const raw=ids.map(id=>document.getElementById(id).value.trim());
+ const vals=raw.map(Number);
+ const result=document.getElementById("result");
+ result.style.display="block";
 
- if (ids.some(id => document.getElementById(id).value.trim() === "") ||
-     values.some(v => !Number.isFinite(v) || v <= 0)) {
-   result.style.background = "#493b22";
-   result.textContent = "Please enter four measurements greater than zero.";
-   return;
+ if(raw.some(v=>v==="")||vals.some(v=>!Number.isFinite(v))||
+ vals.slice(0,5).some(v=>v<=0)||vals[5]<0){
+  result.style.background="#493b22";
+  result.textContent="Please enter valid measurements. All dimensions must be greater than zero and clearance cannot be negative.";
+  return;
  }
 
- const [dw, dh, iw, ih] = values;
- const unit = document.getElementById("unit").value;
- const fits = (iw <= dw && ih <= dh) || (ih <= dw && iw <= dh);
+ const [dw,dh,iw,ih,id,clearance]=vals;
+ const unit=document.getElementById("unit").value;
+ const usableW=dw-2*clearance;
+ const usableH=dh-2*clearance;
 
- if (fits) {
-   result.style.background = "#174c3b";
-   result.innerHTML = "<strong>✓ IT FITS ON PAPER!</strong><br>Your furniture dimensions fit the doorway dimensions in one of the two orientations. Allow extra room for handles, packaging and turning.";
- } else {
-   result.style.background = "#542d32";
-   result.innerHTML = "<strong>✕ IT MAY NOT FIT!</strong><br>Your furniture dimensions exceed the doorway dimensions in both orientations. Check whether the furniture can be tilted, turned or disassembled.";
+ if(usableW<=0||usableH<=0){
+  result.style.background="#542d32";
+  result.textContent="Your clearance allowance is too large for this doorway.";
+  return;
+ }
+
+ const dimensions=[
+  ["Width and height",iw,ih],
+  ["Width and depth",iw,id],
+  ["Height and depth",ih,id]
+ ];
+
+ const passing=dimensions.filter(x=>
+  (x[1]<=usableW&&x[2]<=usableH)||
+  (x[2]<=usableW&&x[1]<=usableH)
+ );
+
+ const unitName=unit==="cm"?"cm":"in";
+ const format=n=>Number(n.toFixed(2))+" "+unitName;
+
+ if(passing.length){
+  result.style.background="#174c3b";
+  result.innerHTML="<strong>✓ POSSIBLE FIT!</strong><br>"+
+  "At least one pair of furniture dimensions fits the usable doorway opening.<br><br>"+
+  "Usable width: "+format(usableW)+"<br>"+
+  "Usable height: "+format(usableH)+"<br>"+
+  "Possible orientation: "+passing.map(x=>x[0]).join("; ")+
+  "<br><br>Check handles, legs, protrusions, turning space and the entire route before moving.";
+ }else{
+  result.style.background="#542d32";
+  result.innerHTML="<strong>✕ UNLIKELY TO FIT</strong><br>"+
+  "None of the tested dimension pairs fit the usable doorway opening.<br><br>"+
+  "Usable width: "+format(usableW)+"<br>"+
+  "Usable height: "+format(usableH)+
+  "<br><br>Consider removing parts or checking whether the furniture can be disassembled.";
  }
 }
 </script>
 </body>
 </html>
+
