@@ -338,6 +338,28 @@ function calculateTruck() {
 </div>
 
   <p>Build a room-by-room inventory of everything you're moving.</p>
+ 
+<div class="backup-tools" style="margin:20px 0;padding:15px;border:1px solid #555;border-radius:10px;">
+  <h3>Moving Plan Backup</h3>
+  <p>Save a copy of your moving plan or restore it later.</p>
+
+  <button type="button" onclick="exportMovingPlan()">
+    Save Moving Plan
+  </button>
+
+  <button type="button" onclick="document.getElementById('restoreMovingFile').click()">
+    Restore Moving Plan
+  </button>
+
+  <input
+    type="file"
+    id="restoreMovingFile"
+    accept=".json,application/json"
+    onchange="restoreMovingPlan(event)"
+    style="display:none;"
+  >
+</div>
+
 
   <label for="inventoryRoom">Choose a room</label>
   <select id="inventoryRoom">
