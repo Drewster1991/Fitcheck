@@ -895,5 +895,155 @@ function checkFit(){
  }
 }
 </script>
+ 
+<script>
+function exportMovingPlan() {
+  const backup = {
+    format: "FITCHECK_MOVING_PLAN",
+    version: 1,
+    savedAt: new Date().toISOString(),
+
+    inventory: movingItems,
+
+    checklist: Array.from(checklistBoxes).map(box => box.checked),
+
+    packing: {
+      small: document.getElementById("smallBoxes").value,
+      medium: document.getElementById("mediumBoxes").value,
+      large: document.getElementById("largeBoxes").value,
+      extra: document.getElementById("extraBoxes").value
+    },
+
+    budget: {
+      truck: document.getElementById("truckCost").value,
+      fuel: document.getElementById("fuelCost").value,
+      supplies: document.getElementById("supplyCost").value,
+      labour: document.getElementById("labourCost").value,
+      other: document.getElementById("otherCost").value,
+      extra: document.getElementById("budgetExtra").value
+    }
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "FITCHECK-moving-plan.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function restoreMovingPlan(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    try {
+      const data = JSON.parse(reader.result);
+
+      const validNumber = value =>
+        Number.isInteger(Number(value)) && Number(value) >= 0;
+
+      if (
+        data.format !== "FITCHECK_MOVING_PLAN" ||
+        !Array.isArray(data.inventory) ||
+        !Array.isArray(data.checklist) ||
+        data.checklist.length !== checklistBoxes.length ||
+        !data.checklist.every(value => typeof value === "boolean") ||
+        !data.packing ||
+        !data.budget
+      ) {
+        throw new Error("Invalid backup file.");
+      }
+
+      const inventoryValid = data.inventory.every(item =>
+        item &&
+        typeof item.room === "string" &&
+        typeof item.item === "string" &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+      );
+
+      const packingValues = [
+        data.packing.small,
+        data.packing.medium,
+        data.packing.large,
+        data.packing.extra
+      ];
+
+      const budgetValues = [
+        data.budget.truck,
+        data.budget.fuel,
+        data.budget.supplies,
+        data.budget.labour,
+        data.budget.other,
+        data.budget.extra
+      ];
+
+      if (
+        !inventoryValid ||
+        !packingValues.every(validNumber) ||
+        !budgetValues.every(validNumber) ||
+        Number(data.packing.extra) > 100 ||
+        Number(data.budget.extra) > 100
+      ) {
+        throw new Error("Backup contains invalid information.");
+      }
+
+      if (!confirm("Restore this backup? Your current moving plan will be replaced.")) {
+        return;
+      }
+
+      movingItems = data.inventory;
+
+      localStorage.setItem(
+        "fitcheckMovingItems",
+        JSON.stringify(movingItems)
+      );
+
+      document.getElementById("smallBoxes").value = data.packing.small;
+      document.getElementById("mediumBoxes").value = data.packing.medium;
+      document.getElementById("largeBoxes").value = data.packing.large;
+      document.getElementById("extraBoxes").value = data.packing.extra;
+
+      document.getElementById("truckCost").value = data.budget.truck;
+      document.getElementById("fuelCost").value = data.budget.fuel;
+      document.getElementById("supplyCost").value = data.budget.supplies;
+      document.getElementById("labourCost").value = data.budget.labour;
+      document.getElementById("otherCost").value = data.budget.other;
+      document.getElementById("budgetExtra").value = data.budget.extra;
+
+      checklistBoxes.forEach((box, index) => {
+        box.checked = data.checklist[index];
+      });
+
+      displayMovingItems();
+      updateChecklist();
+      calculatePacking();
+      calculateMovingCost();
+
+      alert("Your FITCHECK Moving Plan has been restored!");
+
+    } catch (error) {
+      alert("Could not restore this file. Please select a valid FITCHECK backup.");
+    }
+
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+</script>
+
 </body>
 </html>
