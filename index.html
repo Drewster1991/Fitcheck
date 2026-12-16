@@ -537,7 +537,8 @@ function calculateMovingCost() {
   const total = subtotal + allowance;
  document.getElementById("dashboardBudget").textContent =
   "$" + total.toFixed(2) + " CAD";
-
+document.getElementById("proBudget").textContent =
+  "$" + total.toFixed(2) + " CAD";
   const money = value => "$" + value.toFixed(2);
 
   const result = document.getElementById("movingCostResult");
