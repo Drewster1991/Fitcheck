@@ -827,11 +827,19 @@ function displayMovingItems() {
   });
 
   count.textContent = "Total items: " + total +
-    " | Inventory entries: " + movingItems.length;
- document.getElementById("dashboardInventory").textContent =
-  total + " items";
- document.getElementById("proInventory").textContent =
-  total;
+    " | Inventory entries: " + movingItems.length
+   const dashboardInventory =
+  document.getElementById("dashboardInventory");
+
+const proInventory =
+  document.getElementById("proInventory");
+
+if (dashboardInventory) {
+  dashboardInventory.textContent = total + " items";
+}
+
+if (proInventory) {
+  proInventory.textContent = total;
 }
 
 
