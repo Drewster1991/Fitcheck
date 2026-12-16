@@ -312,6 +312,35 @@ function calculateTruck() {
 <section class="card" id="moving-inventory">
   <span class="tag">FITCHECK PRO — PLANNED</span>
   <h2>Complete Moving Planner</h2>
+ <div class="card premium" id="pro-dashboard">
+  <span class="tag">FITCHECK PRO</span>
+  <h3>Your Moving Command Center</h3>
+  <p>Track your move from start to finish.</p>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <h4>Move Readiness</h4>
+      <p id="proReadiness">0%</p>
+    </div>
+
+    <div class="card">
+      <h4>Inventory Items</h4>
+      <p id="proInventory">0</p>
+    </div>
+
+    <div class="card">
+      <h4>Packing Progress</h4>
+      <p id="proPacking">Not calculated</p>
+    </div>
+
+    <div class="card">
+      <h4>Estimated Budget</h4>
+      <p id="proBudget">Not calculated</p>
+    </div>
+  </div>
+
+  <p class="small">Your move at a glance, all in one place.</p>
+ </div>
  
 <div class="dashboard-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;">
 
@@ -796,10 +825,10 @@ function displayMovingItems() {
     " | Inventory entries: " + movingItems.length;
  document.getElementById("dashboardInventory").textContent =
   total + " items";
+ document.getElementById("proInventory").textContent =
+  total;
 }
 
-displayMovingItems();
-</script>
 
 
 <div class="card premium">
